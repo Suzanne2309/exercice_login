@@ -27,11 +27,11 @@ if(isset($_GET["action"])) {
                         //var_dump("L'utilisateur n'existe pas");die; => envoie false
                         //insertion de l'utilisateur en BDD
                         if($pass1 == $pass2 && strlen($pass1) >= 5) {
-                            $insertUser = $pdo->prepare("INSERT INTO user (pseudo, email, password) VALUES (:pseudo, :email, :password)");
+                            $insertUser = $pdo->prepare("INSERT INTO user (pseudo, password, email) VALUES (:pseudo, :password, :email)");
                             $insertUser->execute([
                                 "pseudo" => $pseudo,
-                                "email" => $email,
-                                "password" => password_hash($pass1, PASSWORD_DEFAULT)
+                                "password" => password_hash($pass1, PASSWORD_DEFAULT),
+                                "email" => $email
                             ]);
                             header("Location: login.php"); exit;
                         } else {
