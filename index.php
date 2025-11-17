@@ -1,5 +1,5 @@
 <?php
-session_start();
+// session_start();
 
 // $password = "monMotdePasse1234";
 // $password2 = "monMotdePasse1234";

@@ -1,4 +1,5 @@
 <?php
+session_start();
 
 if(isset($_GET["action"])) {
     switch($_GET["action"]) {
@@ -9,7 +10,7 @@ if(isset($_GET["action"])) {
                 $pdo = new PDO("mysql:host=localhost;dbname=php_hash;charset=utf8", "root", "");
                 //filtrer la saisie des champs du formulaire d'inscription
                 $pseudo = filter_input(INPUT_POST, "pseudo", FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-                $email = filter_input(INPUT_POST, "email", FILTER_VALIDATE_EMAIL);
+                $email = filter_input(INPUT_POST, "email", FILTER_SANITIZE_EMAIL, FILTER_VALIDATE_EMAIL);
                 $pass1 = filter_input(INPUT_POST, "pass1", FILTER_SANITIZE_FULL_SPECIAL_CHARS);
                 $pass2 = filter_input(INPUT_POST, "pass2", FILTER_SANITIZE_FULL_SPECIAL_CHARS);
 
@@ -49,23 +50,25 @@ if(isset($_GET["action"])) {
         break;
 
         case "login":
-            if($_POST["submit"]) {
+            if(isset($_POST["submit"])) {
                 //connexion à la base de données
                 $pdo = new PDO("mysql:host=localhost;dbname=php_hash;charset=utf8", "root", "");
 
-                $email = filter_input(INPUT_POST, "email", FILTER_VALIDATE_EMAIL);
+                $email = filter_input(INPUT_POST, "email", FILTER_SANITIZE_EMAIL, FILTER_VALIDATE_EMAIL);
                 $password = filter_input(INPUT_POST, "password", FILTER_SANITIZE_FULL_SPECIAL_CHARS);
 
+                //var_dump($password);die; => email et password sont prit en compte
                 if($email && $password) {
                     $requete = $pdo->prepare("SELECT * FROM user WHERE email = :email");
                     $requete->execute(["email" => $email]);
                     $user = $requete->fetch();
-                    //var_dump($user);die;
-                    //est-ce que l'utilisateur existe
+                    //var_dump($user);die; => Trouve l'utilisateur correspondant
+                    //est-ce que l'utilisateur existe ?
                     if($user) {
                         $hash = $user["password"];
                         if(password_verify($password, $hash)) {
                             $_SESSION["user"] = $user;
+                            //var_dump($_SESSION["user"]);die;
                             header("Location: home.php");exit;
                         } else {
                             header("Location: login.php");exit;
