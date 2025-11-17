@@ -6,7 +6,7 @@
     <title>Document</title>
 </head>
 <body>
-    
+
     <h1>s'inscrire</h1>
     <form action="traitement.php?action=register" method="POST">
         <label for="pseudo">Pseudo</label>

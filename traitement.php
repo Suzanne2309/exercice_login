@@ -19,13 +19,14 @@ if(isset($_GET["action"])) {
                     $requete->execute(["email" => $email]);
 
                     $user = $requete->fetch();
+                    //var_dump($user);die; => envoie false
                     //Si l'utilisateur existe
                     if($user) {
                         header("Location: register.php"); exit;
                     } else {
-                        //var_dump("L'utilisateur n'existe pas");die;
+                        //var_dump("L'utilisateur n'existe pas");die; => envoie false
                         //insertion de l'utilisateur en BDD
-                        if($pass1 == $pass2 && strlen($pass1) > 5) {
+                        if($pass1 == $pass2 && strlen($pass1) >= 5) {
                             $insertUser = $pdo->prepare("INSERT INTO user (pseudo, email, password) VALUES (:pseudo, :email, :password)");
                             $insertUser->execute([
                                 "pseudo" => $pseudo,
@@ -82,12 +83,12 @@ if(isset($_GET["action"])) {
         break;
 
         case "profil" :
-            header("Location : profil.php")
+            header("Location: profil.php"); exit;
         break;
 
         case "logout" :
             unset($_SESSION["user"]);
-            header("Location : home.php")
+            header("Location: home.php"); exit;
         break;
     }
 }

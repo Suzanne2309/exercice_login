@@ -21,8 +21,8 @@
 
     <h1>Accueil</h1>
         <?php
-        if(isset($_SESSION['user'])) {
-            echo "<p>Bienvenue ". $_SESSION["user"]["pseudo"] . "</p>";
+        if(isset($_SESSION["user"])) {
+            echo "<p>Bienvenue ". $_SESSION["user"]["pseudo"] ."</p>";
         }
         ?>
 
